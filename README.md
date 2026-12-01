@@ -1,70 +1,74 @@
-# SauceDemo Playwright Tests
+# SauceDemo – Playwright Tests
 
-This project uses Playwright to test the SauceDemo website. It covers login, products, cart,
-checkout, and the full purchase journey.
+Automated tests for the shopping flow on https://www.saucedemo.com:
+login → products → cart → checkout → order confirmation.
 
-## Requirements
+Built with **Playwright + JavaScript**. Reports: **Playwright HTML** and **Allure**.
 
-- Node.js 18.18 or newer
-- npm
-- Java, only if you want to generate an Allure report
+## Setup
 
-## Get started
-
-Install the project dependencies and browser:
+You need **Node.js 18+**. For the Allure report you also need **Java**.
 
 ```bash
 npm install
-npx playwright install
+npx playwright install chrome
 ```
 
-Run the tests:
+## Run the tests
+
+Tests run in **Google Chrome**, in parallel, with the browser visible by default.
 
 ```bash
-npm test
+npm test                 # run all tests
+npm run test:headed      # explicitly run with the browser visible
+npm run test:smoke       # only @smoke tests (main happy path)
+npm run test:negative    # only @negative tests
+npm run test:login       # only @login tests
+
 ```
 
-This runs the tests in Chromium, Firefox, WebKit, and a mobile Chrome project. To run a smaller
-set:
+Each npm test command clears old Allure results so the report reflects the latest run.
+
+### Tags
+
+| Tag | Meaning |
+|---|---|
+| `@smoke` | Main happy-path checks |
+| `@negative` | Error / invalid-input checks |
+| `@login`, `@inventory`, `@cart`, `@checkout` | Feature area |
+
+Run any tag with `npx playwright test --grep @cart`.
+
+To add Firefox or Safari (WebKit) later, uncomment them in `playwright.config.js`.
+
+## View the reports
 
 ```bash
-npm run test:chromium   # Chromium only
-npm run test:smoke      # Tests tagged @smoke
-npm run test:negative   # Tests tagged @negative
-npm run test:list       # List tests without running them
+npm run report           # Playwright HTML report
+npm run report:allure    # Allure report (needs Java)
+# npm run allure:report  # Alias for the same command
 ```
 
-## View reports
+Screenshots, videos and traces are saved automatically when a test fails and are shown in both reports.
 
-Test runs create reports in the `reports/` folder:
+## Project structure
 
-```bash
-npm run report:html     # Open the Playwright report
-npm run report:allure   # Generate and open the Allure report (Java required)
+```
+pages/        Page objects – one file per screen, holds locators and actions
+fixtures/     Gives each test ready-made page objects
+test-data/    Users, products, customer details and expected messages
+tests/        The test files
+docs/         Test cases, execution report, architecture notes
 ```
 
-Run the tests before opening a report so it has results to display.
+## Adding a test
 
-## Test files
+1. Add any new data to `test-data/testData.js`.
+2. If you need a new element, add it to the right file in `pages/`.
+3. Write the test in `tests/`, importing `test` and `expect` from `fixtures/fixtures.js`.
 
-All test files are directly inside `tests/`:
+## Documents
 
-- `auth.setup.js` signs in and saves the browser session.
-- `auth.spec.js`, `inventory.spec.js`, `cart.spec.js`, and `checkout.spec.js` cover individual areas.
-- `purchase-journey.spec.js` covers a complete purchase.
-
-Page objects, test fixtures, and test data are in `src/`. See
-[`docs/TEST_CASES.md`](docs/TEST_CASES.md) for the test scenarios and
-[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for project structure details.
-
-## Optional configuration
-
-The project uses these defaults. Override them with environment variables when needed:
-
-| Variable | Default | Purpose |
-|---|---|---|
-| `BASE_URL` | `https://www.saucedemo.com` | Website to test |
-| `SAUCE_PASSWORD` | `secret_sauce` | SauceDemo account password |
-| `WORKERS` | Playwright default | Number of parallel workers |
-| `RETRIES` | 0 locally, 2 in CI | Retry failed tests |
-| `HEADLESS` | `true` | Set to `false` to show the browser |
+- [Test cases](docs/TEST_CASES.md)
+- [Test execution report](docs/TEST_EXECUTION_REPORT.md)
+- [Architecture and key decisions](docs/ARCHITECTURE.md)
