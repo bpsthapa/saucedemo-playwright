@@ -17,7 +17,7 @@ module.exports = defineConfig({
 
   use: {
     baseURL: 'https://www.saucedemo.com',
-    headless: false,    //for My ease the headless is set to false, but for CI/CD it should be true
+    headless: false,    //for My ease the headless is set to false, but for CI/CD it can be true as needed
     testIdAttribute: 'data-test', // SauceDemo uses data-test="..." on its elements
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
