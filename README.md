@@ -24,7 +24,6 @@ npm run test:headed      # explicitly run with the browser visible
 npm run test:smoke       # only @smoke tests (main happy path)
 npm run test:negative    # only @negative tests
 npm run test:login       # only @login tests
-
 ```
 
 Each npm test command clears old Allure results so the report reflects the latest run.
